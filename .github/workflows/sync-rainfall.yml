@@ -7,11 +7,6 @@ name: sync-rainfall
 #   DB_HOST  DB_PORT  DB_USER  DB_PASSWORD  DB_NAME  DB_SSL
 
 on:
-  schedule:
-    # ทุก 3 วัน เวลา 01:00 UTC = 08:00 น. ตามเวลาประเทศไทย
-    # ตั้งถี่กว่ารอบการอัปเดตของต้นทาง เพราะต้นทางไม่ได้ลงข้อมูลตรงวันทุกเดือน
-    # สคริปต์จะไม่เขียนอะไรถ้าข้อมูลไม่เปลี่ยน จึงรันซ้ำได้โดยไม่เสียหาย
-    - cron: '0 1 */3 * *'
   workflow_dispatch:
     inputs:
       dry_run:
